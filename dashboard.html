@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard Estratégico - Davivienda 2024</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#f4f4f4;
+      color:#222;
+      padding:20px;
+    }
+
+    .container{
+      max-width:1600px;
+      margin:auto;
+    }
+
+    .header{
+      background:#d60000;
+      color:white;
+      padding:25px;
+      border-radius:20px;
+      margin-bottom:20px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .header h1{
+      font-size:38px;
+      margin-bottom:10px;
+    }
+
+    .header p{
+      font-size:18px;
+    }
+
+    .year-box{
+      background:white;
+      color:#222;
+      padding:15px 25px;
+      border-radius:12px;
+      font-weight:bold;
+    }
+
+    .kpis{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px;
+      margin-bottom:25px;
+    }
+
+    .card{
+      background:white;
+      padding:25px;
+      border-radius:18px;
+      box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .kpi-title{
+      font-size:18px;
+      color:#555;
+      margin-bottom:10px;
+    }
+
+    .kpi-value{
+      font-size:42px;
+      font-weight:bold;
+      color:#d60000;
+      margin-bottom:10px;
+    }
+
+    .kpi-text{
+      color:#666;
+      font-size:15px;
+    }
+
+    .charts{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(450px,1fr));
+      gap:20px;
+      margin-bottom:20px;
+    }
+
+    .chart-card{
+      background:white;
+      padding:20px;
+      border-radius:18px;
+      box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .chart-title{
+      font-size:22px;
+      margin-bottom:20px;
+      font-weight:bold;
+    }
+
+    canvas{
+      width:100% !important;
+      height:350px !important;
+    }
+
+    .conclusion{
+      background:white;
+      padding:30px;
+      border-radius:18px;
+      box-shadow:0 2px 10px rgba(0,0,0,0.1);
+      margin-top:20px;
+    }
+
+    .conclusion h2{
+      margin-bottom:15px;
+      color:#d60000;
+    }
+
+    .conclusion p{
+      line-height:1.8;
+      color:#444;
+      font-size:17px;
+    }
+
+    @media(max-width:768px){
+
+      .header{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:20px;
+      }
+
+      .header h1{
+        font-size:28px;
+      }
+
+      .charts{
+        grid-template-columns:1fr;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+
+  <div class="header">
+    <div>
+      <h1>DASHBOARD ESTRATÉGICO — DAVIVIENDA 2024</h1>
+      <p>Análisis de Business Intelligence aplicado al sector financiero</p>
+    </div>
+
+    <div class="year-box">
+      Año 2024
+    </div>
+  </div>
+
+  <!-- KPIS -->
+
+  <div class="kpis">
+
+    <div class="card">
+      <div class="kpi-title">Clientes Digitales</div>
+      <div class="kpi-value">91%</div>
+      <div class="kpi-text">
+        La mayoría de clientes utilizan canales digitales.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="kpi-title">Usuarios DaviPlata</div>
+      <div class="kpi-value">18,5M</div>
+      <div class="kpi-text">
+        Crecimiento acelerado de servicios financieros virtuales.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="kpi-title">Utilidad Neta</div>
+      <div class="kpi-value">$853B</div>
+      <div class="kpi-text">
+        Recuperación financiera positiva durante 2024.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="kpi-title">Activos Consolidados</div>
+      <div class="kpi-value">$191,3B</div>
+      <div class="kpi-text">
+        Solidez financiera y crecimiento estructural.
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CHARTS -->
+
+  <div class="charts">
+
+    <div class="chart-card">
+      <div class="chart-title">Indicadores Financieros</div>
+      <canvas id="financeChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-title">Transformación Digital</div>
+      <canvas id="digitalChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-title">Resultados de Encuestas</div>
+      <canvas id="surveyChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-title">Problemas Operativos</div>
+      <canvas id="problemChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-title">Oportunidades de Crecimiento</div>
+      <canvas id="growthChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-title">Riesgos Identificados</div>
+      <canvas id="riskChart"></canvas>
+    </div>
+
+  </div>
+
+  <!-- CONCLUSION -->
+
+  <div class="conclusion">
+
+    <h2>Conclusión General</h2>
+
+    <p>
+      Davivienda presenta una sólida estructura financiera y un alto nivel
+      de transformación digital. El crecimiento de usuarios digitales y
+      plataformas como DaviPlata demuestra que la innovación tecnológica
+      se ha convertido en uno de los principales factores de competitividad
+      dentro del sector financiero colombiano.
+    </p>
+
+    <br>
+
+    <p>
+      Sin embargo, persisten riesgos asociados a ciberseguridad, estabilidad
+      de plataformas y competencia fintech, lo que hace necesario continuar
+      fortaleciendo estrategias de automatización, analítica de datos e
+      inteligencia artificial para mejorar la experiencia del cliente y la
+      eficiencia operativa.
+    </p>
+
+  </div>
+
+</div>
+
+<script>
+
+  // FINANZAS
+
+  new Chart(document.getElementById('financeChart'), {
+    type: 'bar',
+    data: {
+      labels: [
+        'Activos',
+        'Cartera',
+        'Depósitos',
+        'Patrimonio'
+      ],
+      datasets: [{
+        label: 'Billones COP',
+        data: [191.3,145.5,136.3,16.2],
+        backgroundColor:'#d60000'
+      }]
+    },
+    options:{
+      responsive:true
+    }
+  });
+
+  // DIGITAL
+
+  new Chart(document.getElementById('digitalChart'), {
+    type: 'doughnut',
+    data: {
+      labels:['Digitales','No digitales'],
+      datasets:[{
+        data:[91,9],
+        backgroundColor:[
+          '#d60000',
+          '#cccccc'
+        ]
+      }]
+    }
+  });
+
+  // ENCUESTAS
+
+  new Chart(document.getElementById('surveyChart'), {
+    type:'bar',
+    data:{
+      labels:[
+        'Satisfacción',
+        'Seguridad',
+        'Facilidad App',
+        'Atención'
+      ],
+      datasets:[{
+        label:'%',
+        data:[78,85,82,74],
+        backgroundColor:'#d60000'
+      }]
+    },
+    options:{
+      indexAxis:'y'
+    }
+  });
+
+  // PROBLEMAS
+
+  new Chart(document.getElementById('problemChart'), {
+    type:'bar',
+    data:{
+      labels:[
+        'Lentitud',
+        'Acceso',
+        'Caídas',
+        'Respuesta'
+      ],
+      datasets:[{
+        label:'%',
+        data:[58,32,25,28],
+        backgroundColor:'#444'
+      }]
+    }
+  });
+
+  // CRECIMIENTO
+
+  new Chart(document.getElementById('growthChart'), {
+    type:'bar',
+    data:{
+      labels:[
+        'Banca digital',
+        'IA',
+        'Automatización',
+        'Inclusión'
+      ],
+      datasets:[{
+        label:'Potencial',
+        data:[92,88,85,80],
+        backgroundColor:'#d60000'
+      }]
+    },
+    options:{
+      indexAxis:'y'
+    }
+  });
+
+  // RIESGOS
+
+  new Chart(document.getElementById('riskChart'), {
+    type:'radar',
+    data:{
+      labels:[
+        'Ciberseguridad',
+        'Fintech',
+        'Dependencia',
+        'Morosidad',
+        'Regulación'
+      ],
+      datasets:[{
+        label:'Nivel de riesgo',
+        data:[90,85,70,65,40],
+        backgroundColor:'rgba(214,0,0,0.2)',
+        borderColor:'#d60000',
+        borderWidth:2
+      }]
+    }
+  });
+
+</script>
+
+</body>
+</html>
